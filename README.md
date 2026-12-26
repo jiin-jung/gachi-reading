@@ -98,10 +98,22 @@ CLI로 올릴 때: `npm i -g vercel` → `vercel` → `vercel env add NL_API_KEY
 
 ## 로컬 확인
 
+Node.js 18 이상이 필요합니다(`package.json`의 `engines.node`).
+
 ```bash
 cp .env.example .env   # 키 입력
 npm start              # http://localhost:3000
 ```
+
+### 환경 변수
+
+| 이름 | 필수 | 기본값 | 설명 |
+|---|---|---|---|
+| `NL_API_KEY` | 필수 | - | 국립중앙도서관 사서추천도서 Open API 인증키 |
+| `KAKAO_REST_KEY` | 선택 | - | 표지 보완·책 제목 검색용 카카오 REST API 키 (없으면 구글 북스로 대체) |
+| `BOOK_COUNT` | 선택 | `5` | 첫 화면에 보여줄 추천 도서 권수 |
+| `START_DATE` | 선택 | `20250101` | 이 날짜(`YYYYMMDD`) 이후 사서추천도서만 사용 |
+| `PORT` | 선택 | `3000` | 로컬 서버(`dev-server.js`) 포트 |
 
 ## 알아둘 점
 
